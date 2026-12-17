@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7eae4">
+<title>Для Подружности ♡</title>
+<style>
+  :root {
+    color-scheme: light;
+    --ink: #3f202d;
+    --berry: #782e4d;
+    --paper: #fff6eb;
+    --serif: Georgia, 'Times New Roman', serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    padding: clamp(18px, 5vw, 68px);
+    background: #f7eae4;
+    color: var(--ink);
+    font-family: system-ui, sans-serif;
+  }
+  main {
+    width: min(100%, 1130px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    min-height: min(690px, calc(100svh - 110px));
+    border: 1px solid #ad7d8059;
+    background: #fbefe7;
+    box-shadow: 0 22px 75px #43202c10;
+  }
+  .intro {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: clamp(24px, 4.4vw, 65px);
+  }
+  .address {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+  .address::before { content: '♡'; color: var(--berry); font: 24px/1 var(--serif); }
+  h1, h2 { font-family: var(--serif); font-weight: 400; }
+  h1 {
+    margin: 0;
+    font-size: clamp(51px, 6.5vw, 105px);
+    line-height: .98;
+    letter-spacing: -.073em;
+  }
+  h1 em { color: var(--berry); display: block; }
+  .note {
+    margin: 26px 0 0;
+    max-width: 29ch;
+    color: #64434e;
+    line-height: 1.6;
+    font-size: 15px;
+  }
+  button { font: inherit; cursor: pointer; }
+  .open-letter {
+    border: 0;
+    border-radius: 100px;
+    color: #fff8ed;
+    background: var(--berry);
+    padding: 14px 19px 14px 23px;
+    display: inline-flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background .2s, transform .2s;
+  }
+  .open-letter:hover { background: #582039; transform: translateY(-2px); }
+  button:focus-visible { outline: 3px solid #a74d71; outline-offset: 5px; }
+  .illustration {
+    display: grid;
+    place-items: center;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-width: 0;
+    background:
+      repeating-linear-gradient(122deg, #fff4 0 .5px, transparent .5px 5px),
+      radial-gradient(ellipse at 45% 38%, #f0a9aa, #bf6a83 64%, #8e4966);
+    background-blend-mode: soft-light, normal;
+  }
+  .illustration::before, .illustration::after {
+    content: '';
+    z-index: -1;
+    position: absolute;
+    width: 81%;
+    aspect-ratio: 1;
+    border: 1px solid #fff3e36b;
+    border-radius: 50%;
+    transform: rotate(-25deg) scaleY(.67);
+  }
+  .illustration::after { transform: rotate(25deg) scaleY(.67); }
+  .spark {
+    position: absolute;
+    color: #fff5e4;
+    font: clamp(18px, 3vw, 36px)/1 var(--serif);
+  }
+  .spark:nth-of-type(1) { top: 17%; right: 19%; }
+  .spark:nth-of-type(2) { bottom: 18%; left: 15%; }
+  .spark:nth-of-type(3) { top: 33%; left: 11%; font-size: 16px; }
+  .spark:nth-of-type(4) { bottom: 29%; right: 12%; font-size: 17px; }
+  .envelope {
+    position: relative;
+    width: 68%;
+    max-width: 383px;
+    aspect-ratio: 1.52;
+    border-radius: 5px;
+    transform: rotate(-11deg) translateY(7%);
+    background: #542139;
+    box-shadow: 15px 30px 45px #48203757;
+  }
+  .insert {
+    position: absolute;
+    inset: -25% 11% 25%;
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    gap: 8px;
+    padding: 6% 0;
+    transform: rotate(7deg);
+    border-radius: 4px;
+    background: repeating-linear-gradient(0deg, #fff7eb, #fff7eb 2px, #faefe3 3px, #fff7eb 4px);
+    color: var(--berry);
+    box-shadow: -4px 2px 16px #4a192840;
+    font: italic clamp(16px, 3.2vw, 34px)/1.1 var(--serif);
+  }
+  .insert::before { content: '✧'; font: 17px/1 var(--serif); }
+  .fold, .fold::before, .fold::after { position: absolute; inset: 0; border-radius: inherit; }
+  .fold {
+    background: linear-gradient(40deg, #602441, #914263);
+    clip-path: polygon(0 0, 52% 57%, 100% 0, 100% 100%, 0 100%);
+  }
+  .fold::before {
+    content: '';
+    background: linear-gradient(89deg, #713150, #a25676, #70314e);
+    clip-path: polygon(0 100%, 50% 47%, 100% 100%);
+  }
+  .fold::after {
+    content: '';
+    border: 1px solid #f4b0bd56;
+  }
+  .seal {
+    position: absolute;
+    top: 54%;
+    left: 50%;
+    display: grid;
+    place-items: center;
+    width: 18%;
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%) rotate(11deg);
+    border-radius: 53% 47% 55% 45% / 47% 50% 50% 53%;
+    border: 2px solid #f8b3a9;
+    color: #743145;
+    background: radial-gradient(circle at 36% 30%, #ffd4c0, #e28f91 75%);
+    box-shadow: 0 3px 6px #38122470, inset 0 0 0 4px #b9647338;
+    font: clamp(18px, 3.6vw, 40px)/1 var(--serif);
+  }
+  dialog {
+    width: min(540px, calc(100% - 32px));
+    max-height: calc(100% - 32px);
+    padding: clamp(25px, 7vw, 55px);
+    border: 1px solid #c68a94;
+    border-radius: 4px;
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow: 0 24px 85px #2f162b77;
+    text-align: center;
+  }
+  dialog[open] { animation: unfold .4s ease-out; }
+  dialog::backdrop { background: #301422b5; }
+  @keyframes unfold {
+    from { opacity: 0; transform: translateY(18px) rotate(-2deg); }
+    to { opacity: 1; transform: none; }
+  }
+  .close-letter {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    right: 12px;
+    top: 12px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid #b4748882;
+    background: transparent;
+    color: var(--berry);
+    font-size: 23px;
+  }
+  .close-letter:hover { background: #f8e5e5; }
+  .letter-heart {
+    display: block;
+    color: var(--berry);
+    font: 42px/1 var(--serif);
+    margin: 15px 0 12px;
+  }
+  h2 { margin: 0 0 20px; font-size: clamp(29px, 7vw, 48px); letter-spacing: -.045em; }
+  .letter-copy { margin: 0 auto 15px; max-width: 36ch; font: clamp(17px, 3vw, 20px)/1.55 var(--serif); }
+  .signature { margin: 25px 0 0; color: var(--berry); font: italic 19px var(--serif); }
+  @media (max-width: 760px) {
+    main { grid-template-columns: 1fr; min-height: auto; }
+    .intro { gap: 26px; padding: 28px; }
+    .illustration { min-height: 280px; height: min(67vw, 440px); }
+    .envelope { max-width: 295px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <section class="intro" aria-labelledby="title">
+    <p class="address">Для Подружности</p>
+    <div>
+      <h1 id="title">Это тебе, <em>лично.</em></h1>
+      <p class="note">Ты сказала: «Мне адресованное сделай». Ну вот, теперь и у тебя есть своя открытка.</p>
+    </div>
+    <button class="open-letter" type="button" aria-haspopup="dialog">Открыть письмо <span aria-hidden="true">↗</span></button>
+  </section>
+  <div class="illustration" aria-hidden="true">
+    <span class="spark">✦</span><span class="spark">✧</span>
+    <span class="spark">✧</span><span class="spark">✦</span>
+    <div class="envelope">
+      <div class="insert">Подружности</div>
+      <div class="fold"></div>
+      <div class="seal">♡</div>
+    </div>
+  </div>
+</main>
+<dialog aria-labelledby="letter-title">
+  <form method="dialog">
+    <button class="close-letter" aria-label="Закрыть письмо" autofocus>×</button>
+  </form>
+  <span class="letter-heart" aria-hidden="true">♡</span>
+  <h2 id="letter-title">Подружность,</h2>
+  <p class="letter-copy">мне нравится, как с тобой за пять минут можно успеть и посмеяться, и придумать что-нибудь милое. Вот, собственно, что мы придумали сегодня.</p>
+  <p class="letter-copy">Показывай кому хочешь. Я тоже этой открыткой чуть-чуть горжусь.</p>
+  <p class="signature">Обнимаю 🤗</p>
+</dialog>
+<script>
+  const letter = document.querySelector('dialog');
+  const openLetter = document.querySelector('.open-letter');
+
+  openLetter.addEventListener('click', () => letter.showModal());
+  letter.addEventListener('click', (event) => {
+    if (event.target !== letter) return;
+    const bounds = letter.getBoundingClientRect();
+    const outside = event.clientX < bounds.left || event.clientX > bounds.right
+      || event.clientY < bounds.top || event.clientY > bounds.bottom;
+    if (outside) letter.close();
+  });
+</script>
+</body>
+</html>
